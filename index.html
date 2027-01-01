@@ -6,12 +6,12 @@
 <title>分量計算レシピ帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EFF2EA; --surface:#FFFFFF; --ink:#1E2820; --muted:#5E6B60; --line:#D3DACD;
-  --basil:#2E6A4C; --basil-ink:#FFFFFF; --saffron:#E3A72A; --saffron-soft:#FBEFD2; --danger:#B3402F;
-  --field:#F6F8F3;
+  --bg:#E4EBEF; --surface:#FFFFFF; --ink:#14294A; --muted:#506175; --line:#C3CFD8;
+  --basil:#1C3F73; --basil-ink:#FFFFFF; --saffron:#F5C63C; --saffron-soft:#FFF0B8; --danger:#BC3022; --edge:#74859A;
+  --field:#EEF3F6;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -19,27 +19,27 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#141A16; --surface:#1D2520; --ink:#E6ECE4; --muted:#9AA79C; --line:#33403A;
-    --basil:#5FB487; --basil-ink:#0F1A13; --saffron:#E9B649; --saffron-soft:#3A3020; --danger:#E07A66;
-    --field:#18201B; color-scheme:dark;
+    --bg:#0F1B2D; --surface:#182740; --ink:#EAF0F5; --muted:#A3B3C4; --line:#33465F;
+  --basil:#9CC2F2; --basil-ink:#0F1B2D; --saffron:#F2C94C; --saffron-soft:#4A3F1A; --danger:#FF8A78; --edge:#7D93AE;
+  --field:#213350; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#141A16; --surface:#1D2520; --ink:#E6ECE4; --muted:#9AA79C; --line:#33403A;
-  --basil:#5FB487; --basil-ink:#0F1A13; --saffron:#E9B649; --saffron-soft:#3A3020; --danger:#E07A66;
-  --field:#18201B; color-scheme:dark;
+  --bg:#0F1B2D; --surface:#182740; --ink:#EAF0F5; --muted:#A3B3C4; --line:#33465F;
+  --basil:#9CC2F2; --basil-ink:#0F1B2D; --saffron:#F2C94C; --saffron-soft:#4A3F1A; --danger:#FF8A78; --edge:#7D93AE;
+  --field:#213350; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  font-family:"Zen Maru Gothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
   font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 64px}
-h1,h2{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;margin:0;line-height:1.3}
+h1,h2{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;line-height:1.3}
 h1{font-size:1.9rem;font-weight:800;letter-spacing:.02em}
 h2{font-size:1.55rem;font-weight:800}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--basil);outline-offset:2px}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
 .status{font-size:.8rem;color:var(--muted);margin:0 0 20px}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:500;white-space:nowrap}
@@ -53,8 +53,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .list li{border-bottom:1px solid var(--line)}
 .list button{all:unset;display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:16px 4px;cursor:pointer;box-sizing:border-box}
-.list button:focus-visible{outline:3px solid var(--saffron)}
-.list .name{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:1.2rem;font-weight:600}
+.list button:focus-visible{outline:3px solid var(--basil)}
+.list .name{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-size:1.2rem;font-weight:600}
 .list .meta{font-size:.82rem;color:var(--muted);white-space:nowrap}
 .stale{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--saffron-soft);border:1px solid var(--saffron);border-radius:14px;padding:10px 14px;margin:0 0 18px;font-size:.88rem}
 .empty{padding:36px 8px;text-align:center;color:var(--muted)}
@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:1.1rem;line-height:1}
 .sugg{margin:0 0 10px;padding:4px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .sugg button{all:unset;display:flex;align-items:center;gap:10px;width:100%;padding:11px 16px;cursor:pointer;box-sizing:border-box}
-.sugg button:focus-visible{outline:3px solid var(--saffron);outline-offset:-3px}
+.sugg button:focus-visible{outline:3px solid var(--basil);outline-offset:-3px}
 .sugg .tag{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 6px;flex:none}
 .sugg .tag.ing{color:var(--basil);border-color:var(--basil)}
 .count-line{font-size:.82rem;color:var(--muted);margin:10px 2px 6px}
@@ -78,7 +78,7 @@ mark.m{background:var(--saffron-soft);color:inherit;border-radius:3px;padding:0 
 .yield{color:var(--muted);margin:4px 0 0}
 .ratio{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
 .factor{font-family:"Shippori Mincho",serif;font-size:2rem;font-weight:800;color:var(--basil);line-height:1}
-.factor small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.8rem;font-weight:500;color:var(--muted);margin-left:6px}
+.factor small{font-family:"Zen Maru Gothic",sans-serif;font-size:.8rem;font-weight:500;color:var(--muted);margin-left:6px}
 .hint{font-size:.85rem;color:var(--muted);margin:0 0 10px}
 .ing{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .ing li{display:grid;grid-template-columns:1fr 112px 3.4em;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
@@ -88,7 +88,8 @@ mark.m{background:var(--saffron-soft);color:inherit;border-radius:3px;padding:0 
 .ing input{width:100%;text-align:right;font:inherit;font-size:1.1rem;font-variant-numeric:tabular-nums;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:var(--field);color:var(--ink)}
 .ing li.base{background:var(--saffron-soft)}
 .ing li.base input{border-color:var(--saffron);background:var(--surface)}
-.ing .fixed{text-align:right;color:var(--muted);padding-right:10px}
+.ing li.text input{grid-column:2 / 4;font-size:1rem}
+.ing li.text .unit{display:none}
 .links{margin-top:26px}
 .links h3,.memo h3{font-size:1rem;margin:0 0 8px}
 .links ul{margin:0;padding:0;list-style:none}
@@ -113,14 +114,14 @@ textarea{min-height:80px;resize:vertical}
 .tabs[hidden]{display:none}
 .tabs button{all:unset;flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;color:var(--muted);font-size:.74rem;font-weight:500;cursor:pointer;box-sizing:border-box}
 .tabs button[aria-current="true"]{color:var(--basil);font-weight:700;background:var(--field)}
-.tabs button:focus-visible{outline:3px solid var(--saffron)}
+.tabs button:focus-visible{outline:3px solid var(--basil)}
 .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wrap.has-tabs{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .rhead h2{flex:1;min-width:0;overflow-wrap:anywhere}
 .rlinks{flex:0 1 42%;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:4px}
 .rlinks a{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.84rem;color:var(--basil);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px}
-.rlinks a:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.rlinks a:focus-visible{outline:3px solid var(--basil);outline-offset:2px}
 .links.big{margin-top:18px}
 .backup + .backup{margin-top:14px}
 .backup textarea{min-height:90px;font-size:.95rem}
@@ -134,9 +135,67 @@ textarea{min-height:80px;resize:vertical}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion: reduce){.toast{transition:none}}
 @media (max-width:420px){
-  .ing li{grid-template-columns:1fr 96px 2.8em}
-  .erow{grid-template-columns:1fr 70px 52px 32px}
 }
+
+/* ---- 計量カップの目盛りと琺瑯の縁 ---- */
+body{font-weight:500}
+h1{font-size:1.6rem;font-weight:700;letter-spacing:0}
+h2{font-size:1.5rem;font-weight:700}
+.top{align-items:center;margin-bottom:16px}
+.list .name{font-size:1.15rem;font-weight:700}
+.list button{padding:15px 4px;align-items:center}
+.search .field{border-radius:14px}
+.data{margin-top:32px;border-top:1px solid var(--line)}
+.data summary{padding:14px 4px;font-weight:700;color:var(--basil);cursor:pointer}
+.data .status{margin:0 4px 14px}
+.data .backup{margin-top:0;border:0;border-radius:14px;background:var(--surface)}
+.data .backup + .backup{margin-top:10px}
+.gauge{margin:18px 0 20px}
+.factor{font-family:inherit;color:var(--ink);font-size:1.15rem;font-weight:700;display:flex;align-items:baseline;gap:2px;line-height:1.1}
+.factor b{font-family:"Barlow",sans-serif;font-size:3.2rem;font-weight:600;letter-spacing:-.02em;line-height:1}
+.factor small{font-family:inherit;font-size:.88rem;margin-left:10px}
+.scale{position:relative;height:74px;margin:20px 22px 0}
+.scale::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--basil)}
+.scale i{position:absolute;top:10px;width:1.5px;height:7px;margin-left:-.75px;background:var(--basil)}
+.scale .level{position:absolute;top:-9px;width:14px;height:10px;margin-left:-7px;background:var(--basil);clip-path:polygon(0 0,100% 0,50% 100%);transition:left .25s ease-out}
+.scale .level[data-out="over"]{top:12px;margin-left:5px;width:10px;clip-path:polygon(0 0,100% 50%,0 100%)}
+.scale .level[data-out="under"]{top:12px;margin-left:-15px;width:10px;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.scale button{all:unset;position:absolute;top:28px;width:min(46px,11.8vw);height:44px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--edge);border-radius:12px;background:var(--surface);font-size:min(.88rem,16px);font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.scale button::before{content:"";position:absolute;left:50%;top:-28px;width:2px;height:16px;margin-left:-1px;background:var(--basil)}
+.scale button[aria-pressed="true"]{background:var(--basil);border-color:var(--basil);color:var(--basil-ink)}
+.scale button:focus-visible{outline:3px solid var(--basil);outline-offset:2px}
+.ing{border:2px solid var(--basil);border-radius:18px}
+.ing li,.ing li.text{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 10px;padding:6px 6px 6px 14px}
+.ing .iname{flex:1 1 5.5em;min-width:0}
+.ing .qty{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0;min-width:7.3rem;max-width:65%;min-height:46px;padding:4px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--field);font-size:.95rem;font-weight:500;cursor:text}
+.ing textarea{width:auto;min-width:1.2em;min-height:0;max-width:100%;flex:0 1 auto;resize:none;overflow:hidden;border:0;border-radius:0;background:none;padding:0;text-align:right;color:var(--ink);font-family:"Barlow","Zen Maru Gothic",sans-serif;font-size:1.5rem;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.ing li.text textarea{font-family:inherit;font-size:1.05rem;font-weight:500}
+.ing textarea:focus{outline:0}
+.ing .qty:focus-within{outline:3px solid var(--basil)}
+.ing .unit{color:var(--ink);font-size:.95rem;flex:none;padding-top:5px}
+.ing li.base{background:var(--saffron-soft)}
+.ing li.base .qty{background:var(--saffron)}
+.ing li.base textarea,.ing li.base .unit{color:#14294A}
+.btn,.btn.small{min-height:44px}
+.back{min-height:44px;display:inline-flex;align-items:center;margin-bottom:4px}
+.rlinks a{display:block;line-height:42px;padding:0 14px}
+.backup textarea,.sharebox textarea{font-size:1rem}
+.stale[hidden]{display:none}
+.toast{max-width:calc(100vw - 32px);width:max-content;box-sizing:border-box}
+.toast.act{display:flex;align-items:center;gap:6px;pointer-events:auto;padding:4px 6px 4px 18px;border-radius:16px}
+.toast button{all:unset;min-height:44px;padding:0 12px;display:flex;align-items:center;font-weight:700;text-decoration:underline;white-space:nowrap;cursor:pointer}
+.toast button:focus-visible{outline:3px solid var(--saffron);border-radius:10px}
+.erow{display:flex;flex-wrap:wrap;gap:5px}
+.erow .field{min-width:0;padding:10px 8px}
+.erow .field:nth-child(1){flex:1 1 7rem}
+.erow .field:nth-child(2){flex:0 0 3.9rem}
+.erow .field:nth-child(3){flex:0 0 4.6rem}
+.erow .x{flex:0 0 44px;min-height:44px}
+.lrow{grid-template-columns:1fr 44px}
+/* iPhoneの「文字サイズ」設定に合わせる */
+body{font-size:1rem}
+@supports (-webkit-touch-callout:none){html{font:-apple-system-body}}
+@media (prefers-reduced-motion: reduce){.scale .level{transition:none}}
 </style>
 </head>
 <body>
@@ -168,7 +227,7 @@ textarea{min-height:80px;resize:vertical}
     if(cloud){
       const snapshot = JSON.parse(JSON.stringify(book));
       writeChain = writeChain.then(()=>cloud.set(snapshot)).then(()=>{cloudState="cloud";updateStatus();})
-        .catch(()=>{cloudState="local";updateStatus();});
+        .catch(()=>{cloudState="error";updateStatus();toast("アカウントに保存できませんでした。この端末には保存しました");});
     }
   }
   async function connectCloud(){
@@ -190,7 +249,7 @@ textarea{min-height:80px;resize:vertical}
         await cloud.set(JSON.parse(JSON.stringify(book)));
       }
       cloudState = "cloud"; updateStatus();
-    }catch(e){ cloud = null; cloudState = "local"; updateStatus(); }
+    }catch(e){ cloudState = cloud ? "error" : "local"; cloud = null; updateStatus(); }
   }
 
   // ---------- helpers ----------
@@ -203,6 +262,24 @@ textarea{min-height:80px;resize:vertical}
     const frac = s.match(/^(\d+)\s*\/\s*(\d+)$/);
     if(frac) return Number(frac[1]) / Number(frac[2]);
     return Number(s);
+  }
+  // 「300」「1と1/2」「½」「300g」「大さじ2」を数として読む。語句なら null
+  function parseAmount(text, unit){
+    const frac = {"½":" 1/2","¼":" 1/4","¾":" 3/4","⅓":" 1/3","⅔":" 2/3"};
+    let t = String(text ?? "").replace(/[½¼¾⅓⅔]/g, c => frac[c]).normalize("NFKC").replace(/\u2044/g,"/").replace(/,/g,"").trim();
+    let u = String(unit || "").normalize("NFKC").trim();
+    if(u){
+      if(t.startsWith(u)) t = t.slice(u.length).trim();
+      else if(t.endsWith(u)) t = t.slice(0, -u.length).trim();
+    }else{
+      const a = t.match(new RegExp("^(大さじ|小さじ|大匙|小匙)\\s*(" + NUM + ")$"));
+      const b = a ? null : t.match(new RegExp("^(" + NUM + ")\\s*(" + UNIT_WORDS + ")$", "i"));
+      if(a){ u = normUnit(a[1]); t = a[2]; }
+      else if(b){ u = normUnit(b[2]); t = b[1]; }
+    }
+    if(!new RegExp("^(?:" + NUM + "|\\.\\d+)$").test(t)) return null;
+    const n = qty(t);
+    return isFinite(n) && n > 0 ? { n, unit:u } : null;
   }
   function fmt(n){
     if(!isFinite(n)) return "";
@@ -221,17 +298,24 @@ textarea{min-height:80px;resize:vertical}
   }
   function host(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return u; } }
   let toastTimer;
-  function toast(msg){
+  function toast(msg, undo){
     const t = document.getElementById("toast");
-    t.textContent = msg; t.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2400);
+    t.textContent = msg; t.classList.add("show"); t.classList.toggle("act", !!undo);
+    if(undo){
+      const b = document.createElement("button"); b.textContent = "元に戻す";
+      b.onclick = () => { t.classList.remove("show","act"); undo(); };
+      t.appendChild(b);
+    }
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show","act"), undo ? 7000 : 2400);
   }
   function statusText(){
     if(cloudState==="cloud") return "レシピはあなたのアカウントに自動保存されています";
+    if(cloudState==="error") return "アカウントに保存できていません。レシピはこの端末に残っています。通信を確かめて開き直すか、ファイルに書き出してください";
     if(cloudState==="syncing") return "保存先と同期しています…";
     return "レシピはこの端末に自動保存されています。念のためファイルにも書き出しておくと安心です";
   }
-  function updateStatus(){ const el = document.getElementById("status"); if(el) el.textContent = statusText(); }
+  function updateStatus(){ const el = document.getElementById("status"); if(el) el.textContent = statusText();
+    const er = document.getElementById("syncerr"); if(er){ er.hidden = cloudState!=="error"; er.textContent = er.hidden ? "" : statusText(); } }
   const current = () => book.recipes.find(r => r.id === view.id);
 
   const WEEK = 7*24*60*60*1000;
@@ -266,7 +350,7 @@ textarea{min-height:80px;resize:vertical}
   // ---------- screens ----------
   const TAB_ICONS = {
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
-    recipe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5 9a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 9z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>',
+    recipe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4z"/><path d="M16 8h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M5 9h3M5 13h4M5 17h3"/></svg>',
     site: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
   };
   const TAB_LABELS = { list:"検索", recipe:"分量", site:"サイト" };
@@ -334,19 +418,21 @@ textarea{min-height:80px;resize:vertical}
       `<ul class="list">${rs.map(r=>{
         const h = hits[r.id] || [];
         return `<li><button data-open="${esc(r.id)}"><span class="main"><span class="name">${hl(r.name,q)}</span>${h.length?`<span class="hit">材料：${h.map(n=>hl(n,q)).join("、")}</span>`:""}</span>
-        <span class="meta">${r.ingredients.length}種類${r.yield?`・${esc(r.yield)}`:""}</span></button></li>`;}).join("")}</ul>`;
+        <span class="meta">${r.yield ? esc(r.yield) : `材料${r.ingredients.length}種類`}</span></button></li>`;}).join("")}</ul>`;
   }
 
   function renderList(){
     app.innerHTML = `
-      <div class="top"><h1>分量計算レシピ帳</h1><button class="btn primary" data-act="new">レシピを追加</button></div>
-      <p class="status" id="status">${esc(statusText())}</p>
+      <div class="top"><h1>レシピ帳</h1><button class="btn primary" data-act="new">レシピを追加</button></div>
+      <p class="stale" id="syncerr" role="alert"${cloudState==="error"?"":" hidden"}>${cloudState==="error"?esc(statusText()):""}</p>
       ${banner()}
       ${book.recipes.length ? `<div class="search" role="search">
         <input class="field" id="q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="レシピ名・材料で検索" aria-label="レシピ名または材料で検索" value="${esc(query)}">
         <button class="clr" id="qclr" data-act="clearq" aria-label="検索をクリア" hidden>×</button></div>
         <div class="sugg" id="sugg" hidden></div>` : ""}
       <div id="results"></div>
+      <details class="data"${book.recipes.length && !codeText ? "" : " open"}><summary>共有・バックアップ</summary>
+      <p class="status" id="status">${esc(statusText())}</p>
       <section class="backup" aria-label="共有されたレシピの読み込み">
         <p>共有されたレシピのメッセージ（「RS1:」で始まるコードを含む文章）を、そのまま貼り付けて読み込めます。</p>
         <textarea id="f-code" placeholder="ここに貼り付け" aria-label="共有されたメッセージ">${esc(codeText)}</textarea>
@@ -358,10 +444,26 @@ textarea{min-height:80px;resize:vertical}
           <button class="btn" data-act="export">ファイルに書き出す</button>
           <button class="btn" data-act="import">ファイルから読み込む</button>
         </div>
-      </section>`;
+      </section></details>`;
     renderResults();
   }
 
+  const GAUGE = [[.5,"半量"],[1,"基本"],[1.5,"1.5倍"],[2,"2倍"],[3,"3倍"]];
+  const gaugePos = f => Math.min(100, Math.max(0, (Math.log2(f)+1)/Math.log2(6)*100));
+  const gaugeOut = f => f > 3.001 ? "over" : f < .499 ? "under" : "";
+  // 「2人分」なら倍率をかけた人数を、読み取れなければ倍率を大きく出す
+  function factorHtml(r, f){
+    const m = String(r.yield||"").normalize("NFKC").trim().match(/^(\d+(?:\.\d+)?)\s*((?:人|個|枚|本|食|皿|杯|切れ|台)分?|人前)$/);
+    if(m) return `<b>${fmt(Number(m[1])*f)}</b>${esc(m[2])}${Math.abs(f-1)<.001 ? "" : `<small>${esc(r.yield)}の${fmt(f)}倍</small>`}`;
+    return `<b>${fmt(f)}</b>倍${r.yield ? `<small>基本は${esc(r.yield)}</small>` : ""}`;
+  }
+  const preUnit = u => /^(大さじ|小さじ)$/.test(u||"");
+  function fit(inp){
+    const w = [...inp.value].reduce((n,c)=>n+(c.charCodeAt(0)>255?1.02:.56),0);
+    inp.style.width = Math.max(1.2, w+.3) + "em";
+    inp.style.height = "auto"; inp.style.height = inp.scrollHeight + "px";
+  }
+  const fitAll = () => app.querySelectorAll(".ing textarea").forEach(fit);
   function renderRecipe(){
     const r = current();
     if(!r){
@@ -375,39 +477,48 @@ textarea{min-height:80px;resize:vertical}
         <h2>${esc(r.name)}</h2>
         ${links.length ? `<div class="rlinks" aria-label="参考にしたサイト">${links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer" title="${esc(host(l.u))}">${esc(l.title||host(l.u))} ↗</a>`).join("")}</div>` : ""}
       </div>
-      ${r.yield ? `<p class="yield">基本の分量：${esc(r.yield)}</p>` : ""}
-      <div class="ratio">
-        <div class="factor" id="factor">×${fmt(f)}<small>基本の分量に対して</small></div>
-        <div class="row">
-          <button class="btn small" data-mult="0.5">半量</button>
-          <button class="btn small" data-mult="2">2倍</button>
-          <button class="btn small ghost" data-act="reset">元に戻す</button>
+      <div class="gauge">
+        <div class="factor" id="factor" aria-live="polite">${factorHtml(r,f)}</div>
+        <div class="scale" role="group" aria-label="倍率">
+          <div class="level" id="level" style="left:${gaugePos(f)}%" data-out="${gaugeOut(f)}"></div>
+          ${Array.from({length:11},(_,k)=>`<i style="left:${gaugePos(.5+k*.25)}%"></i>`).join("")}
+          ${GAUGE.map(([v,label])=>`<button data-set="${v}" aria-pressed="${Math.abs(f-v)<.001}" style="left:${gaugePos(v)}%">${label}</button>`).join("")}
         </div>
       </div>
-      <p class="hint">どれか1つの材料の量を書き換えると、ほかの材料が同じ比率で計算されます。</p>
+      <p class="hint">量を1つ変えると、ほかも同じ比率で変わります。</p>
       <ul class="ing">${r.ingredients.map((g,i)=>{
-        const scalable = isFinite(g.amount) && g.amount > 0;
-        return `<li class="${view.baseIdx===i?"base":""}" data-row="${i}">
+        const text = rowText(g, i);
+        return `<li class="${view.baseIdx===i?"base":""}${text!=null?" text":""}" data-row="${i}">
           <span class="iname">${esc(g.name)}</span>
-          ${scalable
-            ? `<input inputmode="decimal" autocomplete="off" aria-label="${esc(g.name)}の量" data-idx="${i}" value="${fmt(g.amount*f)}">`
-            : `<span class="fixed">${esc(g.note||"適量")}</span>`}
-          <span class="unit">${scalable?esc(g.unit):""}</span></li>`;}).join("")}</ul>
+          <label class="qty">${preUnit(g.unit)?`<span class="unit">${esc(g.unit)}</span>`:""}<textarea rows="1" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(g.name)}の量" data-idx="${i}">${esc(text!=null ? text : fmt(g.amount*f))}</textarea>
+          ${preUnit(g.unit)?"":`<span class="unit">${esc(g.unit)}</span>`}</label></li>`;}).join("")}</ul>
       ${r.memo ? `<section class="memo"><h3>メモ</h3><p>${esc(r.memo)}</p></section>` : ""}
       <div class="actions"><button class="btn" data-act="toggle-share" aria-expanded="${shareFor===r.id}">共有する</button><button class="btn" data-act="edit">編集する</button></div>
       ${shareFor===r.id ? sharePanel(r) : ""}`;
+    fitAll();
   }
 
+  // 語句で表示する行ならその文字列、計算で表示する行なら null
+  const isScalable = g => isFinite(g.amount) && g.amount > 0;
+  function rowText(g, i){
+    const t = view.texts && view.texts[i];
+    if(t != null) return t;
+    return isScalable(g) ? null : (g.note || "適量");
+  }
   function applyFactor(f, baseIdx, skipInput){
     view.factor = f; view.baseIdx = baseIdx;
     const r = current();
-    document.getElementById("factor").innerHTML = `×${fmt(f)}<small>基本の分量に対して</small>`;
+    document.getElementById("factor").innerHTML = factorHtml(r, f);
+    const lv = document.getElementById("level"); lv.style.left = gaugePos(f) + "%"; lv.dataset.out = gaugeOut(f);
+    app.querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed", Math.abs(f-Number(b.dataset.set))<.001));
     app.querySelectorAll(".ing li").forEach(li=>li.classList.toggle("base", Number(li.dataset.row)===baseIdx));
-    app.querySelectorAll(".ing input").forEach(inp=>{
+    app.querySelectorAll(".ing textarea").forEach(inp=>{
       if(inp === skipInput) return;
-      const g = r.ingredients[Number(inp.dataset.idx)];
-      inp.value = fmt(g.amount * f);
+      const i = Number(inp.dataset.idx), g = r.ingredients[i], text = rowText(g, i);
+      inp.value = text != null ? text : fmt(g.amount * f);
+      inp.closest("li").classList.toggle("text", text != null);
     });
+    fitAll();
   }
 
   // ---------- paste import ----------
@@ -564,11 +675,11 @@ textarea{min-height:80px;resize:vertical}
         ${pasteMsg?`<p class="hint" role="status">${esc(pasteMsg)}</p>`:""}
       </div>
       <label>材料<span class="count">${d.ingredients.length} / ${MAX_ING}</span></label>
-      <p class="hint" style="margin-top:0">量に数字以外（「少々」など）を書いた材料は計算せずにそのまま表示します。</p>
+      <p class="hint" style="margin-top:0">量には数字も語句（「少々」「ひとつかみ」など）も入力できます。語句の材料は計算せずにそのまま表示します。</p>
       ${d.ingredients.map((g,i)=>`
         <div class="erow">
           <input class="field" data-ing="${i}" data-k="name" value="${esc(g.name)}" placeholder="材料名" aria-label="材料${i+1}の名前">
-          <input class="field" data-ing="${i}" data-k="amountText" value="${esc(g.amountText)}" placeholder="量" inputmode="decimal" aria-label="材料${i+1}の量">
+          <input class="field" data-ing="${i}" data-k="amountText" value="${esc(g.amountText)}" placeholder="量" autocomplete="off" autocapitalize="off" aria-label="材料${i+1}の量">
           <input class="field" data-ing="${i}" data-k="unit" value="${esc(g.unit)}" placeholder="単位" aria-label="材料${i+1}の単位">
           <button class="x" data-del-ing="${i}" aria-label="材料${i+1}を削除">×</button>
         </div>`).join("")}
@@ -594,13 +705,12 @@ textarea{min-height:80px;resize:vertical}
     const name = d.name.trim();
     if(!name) return renderEdit("料理名を入力してください。");
     const ings = d.ingredients.filter(g=>g.name.trim()).map(g=>{
-      const n = parseNum(g.amountText);
-      return (isFinite(n) && n > 0)
-        ? { name:g.name.trim(), amount:n, unit:g.unit.trim() }
+      const num = parseAmount(g.amountText, g.unit);
+      return num
+        ? { name:g.name.trim(), amount:num.n, unit:g.unit.trim() || num.unit }
         : { name:g.name.trim(), amount:null, unit:g.unit.trim(), note:g.amountText.trim() };
     });
     if(!ings.length) return renderEdit("材料を1つ以上入力してください。");
-    if(!ings.some(g=>g.amount)) return renderEdit("少なくとも1つの材料に数字で量を入力してください。");
     const links = d.links.map(l=>({title:l.title.trim(), url:safeUrl(l.url)})).filter(l=>l.url);
     const rec = { id: d.id || uid(), name, yield:d.yield.trim(), memo:d.memo.trim(), links, ingredients:ings };
     const i = book.recipes.findIndex(r=>r.id===rec.id);
@@ -745,13 +855,23 @@ textarea{min-height:80px;resize:vertical}
     if(t.dataset.sugIng!=null){ query=t.dataset.sugIng; suggOpen=false; document.getElementById("q").value=query; renderResults(); return; }
     if(t.dataset.sugRecipe){ suggOpen=false; view={screen:"recipe",id:t.dataset.sugRecipe,factor:1,baseIdx:null}; render(); window.scrollTo(0,0); return; }
     if(t.dataset.open){ view={screen:"recipe",id:t.dataset.open,factor:1,baseIdx:null}; render(); window.scrollTo(0,0); return; }
-    if(t.dataset.mult){ applyFactor(view.factor*Number(t.dataset.mult), null); return; }
-    if(t.dataset.delIng!=null){ draft.ingredients.splice(Number(t.dataset.delIng),1); if(!draft.ingredients.length) draft.ingredients.push({name:"",amountText:"",unit:""}); renderEdit(); return; }
-    if(t.dataset.delLink!=null){ draft.links.splice(Number(t.dataset.delLink),1); renderEdit(); return; }
+    if(t.dataset.set){ applyFactor(Number(t.dataset.set), null); return; }
+    if(t.dataset.delIng!=null){
+      const d = draft, i = Number(t.dataset.delIng), [x] = d.ingredients.splice(i,1);
+      if(x.name.trim() || x.amountText.trim()) toast(`「${x.name.trim()||"材料"}」を削除しました`, ()=>{
+        if(draft!==d) return;
+        d.ingredients = d.ingredients.filter(g=>g.name.trim()||g.amountText.trim()||g.unit.trim());
+        d.ingredients.splice(i,0,x); renderEdit();
+      });
+      if(!draft.ingredients.length) draft.ingredients.push({name:"",amountText:"",unit:""}); renderEdit(); return; }
+    if(t.dataset.delLink!=null){
+      const d = draft, i = Number(t.dataset.delLink), [x] = d.links.splice(i,1);
+      if(x.url.trim()) toast("リンクを削除しました", ()=>{ if(draft!==d) return; d.links.splice(i,0,x); renderEdit(); });
+      renderEdit(); return; }
     switch(t.dataset.act){
       case "new": draft=newDraft(); view.screen="edit"; render(); window.scrollTo(0,0); break;
       case "home": view={screen:"list",id:null,factor:1,baseIdx:null}; render(); break;
-      case "reset": applyFactor(1,null); break;
+      case "reset": view.texts = {}; applyFactor(1,null); break;
       case "edit": draft=newDraft(current()); view.screen="edit"; render(); window.scrollTo(0,0); break;
       case "cancel": draft=null; view.screen = view.id && current() ? "recipe" : "list"; render(); break;
       case "add-ing":
@@ -778,6 +898,7 @@ textarea{min-height:80px;resize:vertical}
     }
   });
   app.addEventListener("keydown", e=>{
+    if(e.target.dataset && e.target.dataset.idx!=null && e.key==="Enter" && !e.isComposing){ e.preventDefault(); e.target.blur(); return; }
     if(e.target.id==="q" && e.key==="Enter"){ suggOpen=false; renderResults(); e.target.blur(); }
   });
   app.addEventListener("input", e=>{
@@ -785,9 +906,20 @@ textarea{min-height:80px;resize:vertical}
     if(t.id==="f-code"){ codeText = t.value; return; }
     if(t.id==="q"){ query=t.value; suggOpen=true; renderResults(); return; }
     if(view.screen==="recipe" && t.dataset.idx!=null){
-      const r = current(); const g = r.ingredients[Number(t.dataset.idx)];
-      const n = parseNum(t.value);
-      if(isFinite(n) && n>0) applyFactor(n/g.amount, Number(t.dataset.idx), t);
+      const i = Number(t.dataset.idx), g = current().ingredients[i];
+      const v = t.value.replace(/\s*\n\s*/g," ").trim();
+      const num = isScalable(g) ? parseAmount(v, g.unit) : null;
+      view.texts = view.texts || {};
+      if(num && num.unit === String(g.unit||"").normalize("NFKC").trim()){
+        delete view.texts[i];
+        t.closest("li").classList.remove("text");
+        applyFactor(num.n/g.amount, i, t);
+      }else{
+        if(v) view.texts[i] = v; else delete view.texts[i];
+        t.closest("li").classList.toggle("text", rowText(g, i) != null);
+        if(view.baseIdx === i) applyFactor(view.factor, null, t);
+      }
+      fit(t);
       return;
     }
     if(view.screen==="edit" && draft){
@@ -800,11 +932,12 @@ textarea{min-height:80px;resize:vertical}
   app.addEventListener("focusout", e=>{
     const t = e.target;
     if(view.screen==="recipe" && t.dataset && t.dataset.idx!=null){
-      const g = current().ingredients[Number(t.dataset.idx)];
-      t.value = fmt(g.amount*view.factor);
+      const i = Number(t.dataset.idx), r = current(); if(!r) return;
+      const g = r.ingredients[i], text = rowText(g, i);
+      t.value = text != null ? text : fmt(g.amount*view.factor); fit(t);
     }
   });
-  app.addEventListener("focusin", e=>{ if(e.target.matches && e.target.matches(".ing input")) e.target.select(); });
+  app.addEventListener("focusin", e=>{ if(e.target.matches && e.target.matches(".ing textarea")) e.target.select(); });
   document.getElementById("tabs").addEventListener("click", e=>{
     const b = e.target.closest("button[data-tab]"); if(!b) return;
     view.screen = b.dataset.tab; render(); window.scrollTo(0,0);
