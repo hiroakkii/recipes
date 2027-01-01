@@ -188,10 +188,17 @@ h2{font-size:1.5rem;font-weight:700}
 .toast button:focus-visible{outline:3px solid var(--saffron);border-radius:10px}
 .erow{display:flex;flex-wrap:wrap;gap:5px}
 .erow .field{min-width:0;padding:10px 8px}
-.erow .field:nth-child(1){flex:1 1 7rem}
-.erow .field:nth-child(2){flex:0 0 3.9rem}
-.erow .field:nth-child(3){flex:0 0 4.6rem}
-.erow .x{flex:0 0 44px;min-height:44px}
+.erow .field:nth-child(2){flex:1 1 5.4rem}
+.erow .field:nth-child(3){flex:0 0 3.7rem}
+.erow .field:nth-child(4){flex:0 0 4.4rem}
+.erow .x{flex:0 0 44px;min-height:44px;margin-right:-12px}
+.erow .grip{all:unset;flex:0 0 40px;min-height:48px;margin:0 -2px 0 -14px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.grip svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.erow .grip:focus-visible{outline:3px solid var(--basil);outline-offset:-3px;border-radius:12px}
+.sorting .erow{transition:transform .16s ease-out}
+.sorting .erow.lift{transition:none;position:relative;z-index:5;background:var(--saffron-soft);border-radius:14px;box-shadow:0 0 0 4px var(--saffron-soft),0 10px 24px 4px rgba(10,25,50,.28)}
+.erow.lift .grip{cursor:grabbing;color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.sorting .erow{transition:none}}
 .lrow{grid-template-columns:1fr 44px}
 /* iPhoneの「文字サイズ」設定に合わせる */
 body{font-size:1rem}
@@ -676,9 +683,10 @@ body{font-size:1rem}
         ${pasteMsg?`<p class="hint" role="status">${esc(pasteMsg)}</p>`:""}
       </div>
       <label>材料<span class="count">${d.ingredients.length} / ${MAX_ING}</span></label>
-      <p class="hint" style="margin-top:0">量には数字も語句（「少々」「ひとつかみ」など）も入力できます。語句の材料は計算せずにそのまま表示します。</p>
+      <p class="hint" style="margin-top:0">量には数字も語句（「少々」「ひとつかみ」など）も入力できます。語句の材料は計算せずにそのまま表示します。左の三本線を押したまま上下に動かすと、並べ替えられます。</p>
       ${d.ingredients.map((g,i)=>`
         <div class="erow">
+          <button class="grip" type="button" data-grip="${i}" aria-label="${esc(g.name||`材料${i+1}`)}を並べ替え。上下の矢印キーでも動かせます"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12M6 12h12M6 16h12"/></svg></button>
           <input class="field" data-ing="${i}" data-k="name" value="${esc(g.name)}" placeholder="材料名" aria-label="材料${i+1}の名前">
           <input class="field" data-ing="${i}" data-k="amountText" value="${esc(g.amountText)}" placeholder="量" autocomplete="off" autocapitalize="off" aria-label="材料${i+1}の量">
           <input class="field" data-ing="${i}" data-k="unit" value="${esc(g.unit)}" placeholder="単位" aria-label="材料${i+1}の単位">
@@ -899,6 +907,12 @@ body{font-size:1rem}
     }
   });
   app.addEventListener("keydown", e=>{
+    if(e.target.dataset && e.target.dataset.grip!=null && (e.key==="ArrowUp" || e.key==="ArrowDown")){
+      e.preventDefault();
+      const i = Number(e.target.dataset.grip), to = i + (e.key==="ArrowUp" ? -1 : 1);
+      if(to >= 0 && to < draft.ingredients.length){ moveIng(i, to); app.querySelector(`[data-grip="${to}"]`).focus(); }
+      return;
+    }
     if(e.target.dataset && e.target.dataset.idx!=null && e.key==="Enter" && !e.isComposing){ e.preventDefault(); e.target.blur(); return; }
     if(e.target.id==="q" && e.key==="Enter"){ suggOpen=false; renderResults(); e.target.blur(); }
   });
@@ -938,6 +952,56 @@ body{font-size:1rem}
       t.value = text != null ? text : fmt(g.amount*view.factor); fit(t);
     }
   });
+  // ---------- 材料の並べ替え ----------
+  function moveIng(from, to){
+    const [x] = draft.ingredients.splice(from, 1);
+    draft.ingredients.splice(to, 0, x);
+    renderEdit();
+  }
+  app.addEventListener("pointerdown", e=>{
+    const grip = e.target.closest && e.target.closest("[data-grip]");
+    if(!grip || !draft || e.button > 0 || app.classList.contains("sorting")) return;
+    e.preventDefault();
+    if(document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    const rows = [...app.querySelectorAll(".erow")], from = Number(grip.dataset.grip), row = rows[from];
+    const box = rows.map(r=>{ const b = r.getBoundingClientRect(); return { top:b.top+scrollY, h:b.height }; });
+    const gap = rows.length > 1 ? box[1].top - box[0].top - box[0].h : 0;
+    const startY = e.clientY + scrollY;
+    let y = e.clientY, to = from, raf = 0;
+    app.classList.add("sorting"); row.classList.add("lift");
+    try{ grip.setPointerCapture(e.pointerId); }catch(_){}
+    function place(){
+      const last = box.length-1;
+      const dy = Math.max(box[0].top - box[from].top, Math.min(box[last].top + box[last].h - box[from].top - box[from].h, y + scrollY - startY));
+      row.style.transform = `translateY(${dy}px)`;
+      const top = box[from].top + dy, bottom = top + box[from].h;
+      to = from;
+      while(to > 0 && top < box[to-1].top + box[to-1].h/2) to--;
+      while(to < last && bottom > box[to+1].top + box[to+1].h/2) to++;
+      rows.forEach((r,i)=>{
+        if(i === from) return;
+        const s = i > from && i <= to ? -1 : i < from && i >= to ? 1 : 0;
+        r.style.transform = s ? `translateY(${s*(box[from].h+gap)}px)` : "";
+      });
+    }
+    function tick(){
+      const d = y < 90 ? -9 : y > innerHeight - 120 ? 9 : 0;
+      if(d && (d < 0 ? box[0].top < scrollY + 90 : box[box.length-1].top + box[box.length-1].h > scrollY + innerHeight - 120)){ scrollBy(0, d); place(); }
+      raf = requestAnimationFrame(tick);
+    }
+    const move = ev => { if(ev.pointerId !== e.pointerId) return; y = ev.clientY; place(); };
+    const end = ev => {
+      if(ev.pointerId !== e.pointerId) return;
+      cancelAnimationFrame(raf);
+      grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", end); grip.removeEventListener("pointercancel", end);
+      app.classList.remove("sorting"); row.classList.remove("lift");
+      rows.forEach(r=>r.style.transform = "");
+      if(ev.type === "pointerup" && to !== from && draft) moveIng(from, to);
+    };
+    grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", end); grip.addEventListener("pointercancel", end);
+    raf = requestAnimationFrame(tick);
+  });
+  app.addEventListener("contextmenu", e=>{ if(e.target.closest("[data-grip]")) e.preventDefault(); });
   app.addEventListener("focusin", e=>{ if(e.target.matches && e.target.matches(".ing textarea")) e.target.select(); });
   document.getElementById("tabs").addEventListener("click", e=>{
     const b = e.target.closest("button[data-tab]"); if(!b) return;
