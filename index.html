@@ -29,7 +29,7 @@
   --basil:#9CC2F2; --basil-ink:#0F1B2D; --saffron:#F2C94C; --saffron-soft:#4A3F1A; --danger:#FF8A78; --edge:#7D93AE;
   --field:#213350; color-scheme:dark;
 }
-*,*::before,*::after{box-sizing:inherit}
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Zen Maru Gothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
@@ -177,6 +177,7 @@ h2{font-size:1.5rem;font-weight:700}
 .ing li.base .qty{background:var(--saffron)}
 .ing li.base textarea,.ing li.base .unit{color:#14294A}
 .btn,.btn.small{min-height:44px}
+.paste .btn{max-width:100%;white-space:normal;text-align:left;border-radius:22px}
 .back{min-height:44px;display:inline-flex;align-items:center;margin-bottom:4px}
 .rlinks a{display:block;line-height:42px;padding:0 14px}
 .backup textarea,.sharebox textarea{font-size:1rem}
